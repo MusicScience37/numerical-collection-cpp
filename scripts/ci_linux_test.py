@@ -108,6 +108,9 @@ def check_tests_for_condition(
     _ignore(compiler_type)
     os.makedirs(build_dir, exist_ok=True)
 
+    # Clear ccache statistics
+    execute_command(["ccache", "-z"], cwd=build_dir)
+
     # Configure
     command = [
         "cmake",
@@ -135,6 +138,9 @@ def check_tests_for_condition(
 
     # Test
     execute_command(["ctest", "-V"], cwd=build_dir)
+
+    # Show ccache statistics
+    execute_command(["ccache", "-sv"], cwd=build_dir)
 
 
 if __name__ == "__main__":
