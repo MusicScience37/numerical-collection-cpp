@@ -121,7 +121,12 @@ def check_tests_for_condition(
     ]
     build_type = BUILD_TYPE_DICT[test_type]
     command = command + [f"-DCMAKE_BUILD_TYPE={build_type}"]
-    command = command + ["-DNUM_COLLECT_ENABLE_CCACHE:BOOL=ON"]
+    command = command + [
+        "-DNUM_COLLECT_ENABLE_CCACHE:BOOL=ON",
+        # Use only minimal debug information for smaller cache usage.
+        # This information is sufficient for backtraces.
+        "-DCMAKE_CXX_FLAGS_DEBUG=-g1",
+    ]
     for key, value in TEST_TYPE_VARIABLES[test_type].items():
         command = command + [f"-D{key}={value}"]
 
