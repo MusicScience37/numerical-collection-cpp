@@ -108,6 +108,9 @@ def check_tests_for_condition(
     _ignore(compiler_type)
     os.makedirs(build_dir, exist_ok=True)
 
+    # Clear ccache statistics
+    execute_command(["ccache", "-z"], cwd=build_dir)
+
     # Configure
     command = [
         "cmake",
@@ -118,7 +121,12 @@ def check_tests_for_condition(
     ]
     build_type = BUILD_TYPE_DICT[test_type]
     command = command + [f"-DCMAKE_BUILD_TYPE={build_type}"]
-    command = command + ["-DNUM_COLLECT_ENABLE_CCACHE:BOOL=ON"]
+    command = command + [
+        "-DNUM_COLLECT_ENABLE_CCACHE:BOOL=ON",
+        # Use only minimal debug information for smaller cache usage.
+        # This information is sufficient for backtraces.
+        "-DCMAKE_CXX_FLAGS_DEBUG=-g1",
+    ]
     for key, value in TEST_TYPE_VARIABLES[test_type].items():
         command = command + [f"-D{key}={value}"]
 
@@ -135,6 +143,9 @@ def check_tests_for_condition(
 
     # Test
     execute_command(["ctest", "-V"], cwd=build_dir)
+
+    # Show ccache statistics
+    execute_command(["ccache", "-sv"], cwd=build_dir)
 
 
 if __name__ == "__main__":
