@@ -60,6 +60,9 @@ TEST_TYPE_VARIABLES = {
         "NUM_COLLECT_TEST_EXPERIMENTS": "ON",
         "NUM_COLLECT_WRITE_JUNIT": "ON",
         "BUILD_SHARED_LIBS": "OFF",
+        # Without this option, targets using VTK are silently skipped
+        # when VTK is not found.
+        "CMAKE_REQUIRE_FIND_PACKAGE_VTK": "ON",
     },
     "asan_ubsan": {
         "NUM_COLLECT_TESTING": "ON",
@@ -73,6 +76,11 @@ TEST_TYPE_VARIABLES = {
     },
 }
 
+# Additional APT packages required only in specific types of tests.
+TEST_TYPE_APT_PACKAGES = {
+    "example": ["libvtk9-dev"],
+}
+
 
 def execute_command(command: typing.List[str], cwd: str, env=None) -> None:
     """Execute a command in a subprocess.
@@ -83,6 +91,23 @@ def execute_command(command: typing.List[str], cwd: str, env=None) -> None:
     """
     click.echo(click.style(f">> {command}", bold=True, fg="green"))
     subprocess.run(command, check=True, cwd=cwd, env=env)
+
+
+def install_apt_packages(test_type: str, cwd: str) -> None:
+    """Install additional APT packages required for a type of tests.
+
+    Args:
+        test_type (str): Type of the test.
+        cwd (str): Working directory for the commands.
+    """
+    packages = TEST_TYPE_APT_PACKAGES.get(test_type, [])
+    if not packages:
+        return
+    execute_command(["apt-get", "update"], cwd=cwd)
+    execute_command(
+        ["apt-get", "install", "-y", "--no-install-recommends"] + packages,
+        cwd=cwd,
+    )
 
 
 def _ignore(_):
@@ -107,6 +132,8 @@ def check_tests_for_condition(
     """
     _ignore(compiler_type)
     os.makedirs(build_dir, exist_ok=True)
+
+    install_apt_packages(test_type, cwd=build_dir)
 
     # Clear ccache statistics
     execute_command(["ccache", "-z"], cwd=build_dir)

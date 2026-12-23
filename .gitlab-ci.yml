@@ -133,16 +133,13 @@ spell check:
     CCACHE_MAXSIZE: 2G
     VCPKG_DEFAULT_BINARY_CACHE: ${CI_PROJECT_DIR}/.vcpkg-cache
     POETRY_CACHE_DIR: ${CI_PROJECT_DIR}/.poetry-cache
-    PLAYWRIGHT_BROWSERS_PATH: ${CI_PROJECT_DIR}/.playwright
   before_script:
     - poetry config virtualenvs.in-project true
     - poetry env use 3.13
     - poetry install
     - mkdir -p $VCPKG_DEFAULT_BINARY_CACHE
     - mkdir $BUILD_DIR
-    - apt-get update
-    - apt-get install -y --no-install-recommends libvtk9-dev
-    - poetry run playwright install --only-shell --with-deps chromium
+    - poetry run playwright install --only-shell chromium
     - poetry run plotly_get_chrome -y
   script:
     - poetry run python ./scripts/ci_linux_test.py
@@ -160,9 +157,6 @@ spell check:
           - vcpkg-configuration.json
       paths:
         - .vcpkg-cache
-    - key: playwright-${COMPILER_TYPE}-${TEST_TYPE}
-      paths:
-        - .playwright
     - key: ccache-${COMPILER_TYPE}-${TEST_TYPE}
       paths:
         - .ccache
@@ -215,8 +209,12 @@ static analysis:
     BUILD_TYPE: Debug
     BUILD_DIR: build_static_analysis
   script:
+    # VTK is used in examples and experiments.
+    - apt-get update
+    - apt-get install -y --no-install-recommends libvtk9-dev
     - cd $BUILD_DIR
     - cmake ..
+      -DCMAKE_REQUIRE_FIND_PACKAGE_VTK=ON
       -DCMAKE_TOOLCHAIN_FILE=../vcpkg/scripts/buildsystems/vcpkg.cmake
       -DVCPKG_TARGET_TRIPLET=x64-linux-llvm
       -DVCPKG_HOST_TRIPLET=x64-linux-llvm
