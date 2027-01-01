@@ -19,7 +19,7 @@ endif()
 if(NUM_COLLECT_TESTING)
     add_test(
         NAME test_config_schema
-        COMMAND ${POETRY_EXECUTABLE} run pytest ${CMAKE_CURRENT_SOURCE_DIR}
+        COMMAND ${UV_EXECUTABLE} run pytest ${CMAKE_CURRENT_SOURCE_DIR}
                 "--junit-xml=${NUM_COLLECT_JUNIT_DIR}/test_config_schema.xml"
         WORKING_DIRECTORY ${NUM_COLLECT_SOURCE_DIR})
 endif()

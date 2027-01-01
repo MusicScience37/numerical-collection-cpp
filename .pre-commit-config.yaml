@@ -22,48 +22,48 @@ repos:
         language: system
         files: (CMakeLists.txt|.*\.cmake)$
         exclude: source_list.cmake
-        entry: poetry run cmake-format -i
+        entry: uv run cmake-format -i
       - id: update-source-list
         name: update-source-list
         description: Update the list of source codes.
         language: system
         files: \.(h|cpp)$
-        entry: poetry run python scripts/update_source_list.py
+        entry: uv run python scripts/update_source_list.py
         pass_filenames: false
       - id: check-encoding
         name: check-encoding
         description: Check encoding of files.
         language: system
-        entry: poetry run python scripts/check_encoding.py
+        entry: uv run python scripts/check_encoding.py
       - id: black
         name: black
-        entry: poetry run black
+        entry: uv run black
         language: system
         require_serial: true
         types_or: [python, pyi]
       - id: isort
         name: isort
-        entry: poetry run isort
+        entry: uv run isort
         language: system
         require_serial: true
         types_or: [python, pyi]
       - id: pylint
         name: pylint
-        entry: poetry run pylint
+        entry: uv run pylint
         language: system
         require_serial: true
         types_or: [python]
         exclude: \.cmake-format\.py
       - id: flake8
         name: flake8
-        entry: poetry run flake8
+        entry: uv run flake8
         language: system
         require_serial: true
         types_or: [python]
         exclude: \.cmake-format\.py
       - id: mypy
         name: mypy
-        entry: poetry run mypy
+        entry: uv run mypy
         language: system
         require_serial: true
         types_or: [python]

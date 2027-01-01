@@ -30,10 +30,10 @@ The following tools are automatically run in DevContainer in VSCode.
 
 ### Package Managers
 
-| Language | Package Manager                      |
-| :------- | :----------------------------------- |
-| Python   | [poetry](https://python-poetry.org/) |
-| C++      | [vcpkg](https://vcpkg.io)            |
+| Language | Package Manager                  |
+| :------- | :------------------------------- |
+| Python   | [uv](https://docs.astral.sh/uv/) |
+| C++      | [vcpkg](https://vcpkg.io)        |
 
 ## Naming Conventions
 
