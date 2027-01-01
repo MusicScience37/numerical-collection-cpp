@@ -10,12 +10,12 @@ you will require following dependencies:
 
 - [Python](https://www.python.org/) 3.13
   - You may want to use [pyenv](https://github.com/pyenv/pyenv).
-- [poetry](https://python-poetry.org/)
-  - Required Python packages can be installed using poetry.
-    Execute the command `poetry install` on this directory.
+- [uv](https://docs.astral.sh/uv/)
+  - Required Python packages can be installed using uv.
+    Execute the command `uv sync` in this directory.
   - [pre-commit](https://pre-commit.com/)
-    will be installed via poetry, and used for some checks.
-    Execute `poetry run pre-commit install` on this directory
+    will be installed via uv, and used for some checks.
+    Execute `uv run pre-commit install` in this directory
     if you develop this library.
 - [CMake](https://cmake.org/)
 - C++ 23 Compiler
@@ -42,12 +42,11 @@ to build documentation.
 After installation of dependencies,
 execute the following commands to build:
 
-1. Start a shell of poetry.
+1. Install Python packages.
 
    ```bash
    cd <this-directory>
-   poetry install
-   poetry shell
+   uv sync
    ```
 
 2. Download vcpkg if you haven't already.

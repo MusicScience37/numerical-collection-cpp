@@ -98,7 +98,7 @@ endif()
 # ##############################################################################
 include(TargetLinkSystemLibrary)
 include(CppWarningFlags)
-include(poetry)
+include(uv)
 include(ConfigureSanitizer)
 include(ConfigureCcache)
 
@@ -115,9 +115,10 @@ endif()
 find_program(
     PYTHON_EXECUTABLE
     NAMES python3 python
-    PATHS ${POETRY_VENV_DIR}/bin ${POETRY_VENV_DIR}/Scripts
+    PATHS ${CMAKE_CURRENT_SOURCE_DIR}/.venv/bin
+          ${CMAKE_CURRENT_SOURCE_DIR}/.venv/Scripts
     NO_DEFAULT_PATH)
-if(PYTHON_EXECUTABLE AND POETRY_EXECUTABLE)
+if(PYTHON_EXECUTABLE AND UV_EXECUTABLE)
     message(STATUS "Found Python: ${PYTHON_EXECUTABLE}")
 else()
     message(STATUS "Python not found for Python interface")

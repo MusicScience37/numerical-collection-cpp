@@ -3,17 +3,15 @@
 sudo chmod 0777 /cache_volume/
 mkdir -p $CCACHE_DIR
 mkdir -p $VCPKG_DEFAULT_BINARY_CACHE
-mkdir -p $POETRY_CACHE_DIR
+mkdir -p $UV_CACHE_DIR
 
-poetry config virtualenvs.in-project true
-poetry env use 3.13
-poetry install
+uv sync --locked --python 3.13
 
-poetry run pre-commit install
+uv run pre-commit install
 
-poetry run playwright install --only-shell --with-deps chromium
+uv run playwright install --only-shell --with-deps chromium
 
-poetry run plotly_get_chrome -y
+uv run plotly_get_chrome -y
 
 git config commit.template .gitmessage
 
