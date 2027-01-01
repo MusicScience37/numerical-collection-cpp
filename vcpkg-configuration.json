@@ -2,13 +2,13 @@
   "$schema": "https://raw.githubusercontent.com/microsoft/vcpkg-tool/main/docs/vcpkg-configuration.schema.json",
   "default-registry": {
     "kind": "builtin",
-    "baseline": "c025eb6b3e9951ae202222d32d34b18f4c9bb20d"
+    "baseline": "8e3f3fc6a0705eb7777a9cad1260ca1daf317370"
   },
   "registries": [
     {
       "kind": "git",
       "repository": "https://gitlab.com/MusicScience37Projects/vcpkg-registry",
-      "baseline": "eb1dc0b54b1741fb5ae0832c9d7c9e567f5632c1",
+      "baseline": "2627126aae3a2b65f602eb3b5c84ae728d4385eb",
       "packages": [
         "cpp-hash-tables",
         "cpp-msgpack-light",
