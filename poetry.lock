@@ -4533,14 +4533,14 @@ test = ["beautifulsoup4", "coverage", "defusedxml", "myst-nb", "pytest", "pytest
 
 [[package]]
 name = "sphinx-orange-book-theme"
-version = "0.22.0"
+version = "0.23.0"
 description = "An orange version of sphinx-book-theme."
 optional = false
 python-versions = "<3.15,>=3.12"
 groups = ["doc"]
 files = [
-    {file = "sphinx_orange_book_theme-0.22.0-py3-none-any.whl", hash = "sha256:7791de830a63aa0537fea90ccb266516778ad2af5ecd2df8fabc0c863dbc3d69"},
-    {file = "sphinx_orange_book_theme-0.22.0.tar.gz", hash = "sha256:3fe3f4f1340bdb06f29638accbc4960e4f90f62061ecd01c3fa3b050c2a310a6"},
+    {file = "sphinx_orange_book_theme-0.23.0-py3-none-any.whl", hash = "sha256:a3cdd52e19bfd565bb63e0e7a27c6712d750c60144e52b6656032d7f2ddc2b93"},
+    {file = "sphinx_orange_book_theme-0.23.0.tar.gz", hash = "sha256:d1f8cb9223d146f4f2c7068ca8b70ea7027fb0e8ba6af65671ed9e6aec258226"},
 ]
 
 [package.dependencies]
@@ -5520,4 +5520,4 @@ type = ["pytest-mypy (>=1.0.1) ; platform_python_implementation != \"PyPy\""]
 [metadata]
 lock-version = "2.1"
 python-versions = ">=3.13,<3.14"
-content-hash = "938dadd2b4d01aa34e7568e73c67b37134d4b27cd76e800717b17cbfd7c07e17"
+content-hash = "2acf64387bf1fad0d794fa56de1648992c9e57a7d10909f6dbe27bb0fd5eb58b"
