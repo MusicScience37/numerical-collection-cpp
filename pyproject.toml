@@ -71,7 +71,7 @@ default-groups = "all"
 exclude-newer = "3 days"
 
 [tool.uv.sources]
-ms37-designs = { git = "https://gitlab.com/MusicScience37Projects/utility-libraries/ms37-designs.git", rev = "549d3e6a95f289aac9061f44cfbdb977bc5de465" }
+ms37-designs = { git = "https://gitlab.com/MusicScience37Projects/utility-libraries/ms37-designs.git", tag = "v0.6.1" }
 
 [tool.uv.build-backend]
 module-name = [
